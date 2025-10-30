@@ -47,6 +47,14 @@ class ApplyServiceTest {
 
         latch.await();
 
+
+        /*
+        테스트 케이스가 실패하는 이유
+        Producer가 데이터를 전송한 이후에 Consumer가 데이터를 처리하는 시간이 있으므로
+        이때 테스트케이스가 종료되어 확인하게 되면 실패할 수 밖에 없음
+        */
+        Thread.sleep(10000);
+
         long count = couponRepository.count();
 
         Assertions.assertThat(count).isEqualTo(100);

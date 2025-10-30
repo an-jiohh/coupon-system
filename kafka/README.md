@@ -48,3 +48,10 @@ docker exec -it kafka kafka-topics.sh --bootstrap-server localhost:9092 --create
 ```shell
 docker exec -it kafka kafka-console-consumer.sh --topic coupon_create --bootstrap-server localhost:9092 --key-deserializer "org.apache.kafka.common.serialization.StringDeserializer" --value-deserializer "org.apache.kafka.common.serialization.LongDeserializer"
 ```
+
+---
+
+### 효용
+
+카프카를 사용한다면 API에서 직접 쿠폰을 생성할 때에 비해서 처리량을 조절할 수 있게됨  
+따라서 처리량을 조절함으로 데이터베이스 부하량을 줄일 수 있음
