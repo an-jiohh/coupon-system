@@ -1,6 +1,7 @@
 package jiohh.api.service;
 
 import jiohh.api.domain.Coupon;
+import jiohh.api.producer.CouponCreateProducer;
 import jiohh.api.repository.CouponCountRepository;
 import jiohh.api.repository.CouponRepository;
 import lombok.RequiredArgsConstructor;
@@ -14,6 +15,8 @@ public class ApplyService {
 
     private final CouponCountRepository couponCountRepository;
 
+    private final CouponCreateProducer couponCreateProducer;
+
     public void apply(Long userId){
         long count = couponCountRepository.increment();
 
@@ -21,6 +24,7 @@ public class ApplyService {
             return;
         }
 
-        couponRepository.save(new Coupon(userId));
+//        couponRepository.save(new Coupon(userId));
+        couponCreateProducer.create(userId);
     }
 }
